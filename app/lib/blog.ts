@@ -1,8 +1,8 @@
-// 영어 전용 블로그 헬퍼.
-// 파일: content/blog/<slug>.mdx
+// 다국어 블로그 헬퍼.
+// 파일: content/blog/<slug>.mdx — 각 파일의 frontmatter.locale 로 언어 지정.
 //
-// 글로벌 사용자를 위해 영어로만 작성. 비영어권 사용자는 브라우저 자동 번역 (Chrome/Safari/Edge
-// 모두 내장) 으로 자국어 열람 가능 — 별도 인프라 불필요.
+// 목록 페이지에서는 현재 UI locale 과 일치하는 글만 노출 (BlogListClient 에서 필터).
+// locale 이 생략된 글은 'en' 으로 간주.
 
 import fs from 'node:fs'
 import path from 'node:path'
@@ -16,6 +16,7 @@ export type BlogFrontmatter = {
   date: string             // ISO "YYYY-MM-DD"
   author?: string
   cover?: string
+  locale?: string          // 글의 언어. 생략 시 'en' 으로 간주.
 }
 
 export type BlogPost = {
