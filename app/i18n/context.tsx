@@ -13,15 +13,15 @@ const I18nContext = createContext<I18nContextType | null>(null)
 
 /**
  * 브라우저 언어 → 우리 6개 locale 중 하나로 매핑.
- * 우선순위: navigator.languages 의 앞에서부터 일치하는 첫 항목 → 영어 fallback.
+ * 우선순위: navigator.languages 의 앞에서부터 일치하는 첫 항목 → 한국어 fallback.
  *
  * 매칭 규칙:
  *  - 정확 일치 (`zh-CN`) 가장 우선
  *  - 그 다음 prefix 일치 (`zh-TW`, `zh-HK`, `zh` → `zh-CN`)
- *  - 매칭 없으면 `en`
+ *  - 매칭 없으면 `ko` (한국어 우선 브랜드)
  */
 function detectBrowserLocale(): Locale {
-  if (typeof navigator === 'undefined') return 'en'
+  if (typeof navigator === 'undefined') return 'ko'
   const candidates = navigator.languages?.length ? navigator.languages : [navigator.language]
   for (const raw of candidates) {
     const tag = raw.toLowerCase()
@@ -32,12 +32,12 @@ function detectBrowserLocale(): Locale {
     const prefix = LOCALES.find((l) => l.toLowerCase().split('-')[0] === base)
     if (prefix) return prefix
   }
-  return 'en'
+  return 'ko'
 }
 
 export function I18nProvider({ children }: { children: ReactNode }) {
-  // SSR 단계에선 'en' 으로 고정 (hydration mismatch 방지) → 클라이언트 마운트 후 실제 언어 적용
-  const [locale, setLocaleState] = useState<Locale>('en')
+  // SSR 단계에선 'ko' 으로 고정 (hydration mismatch 방지) → 클라이언트 마운트 후 실제 언어 적용
+  const [locale, setLocaleState] = useState<Locale>('ko')
 
   useEffect(() => {
     const saved = localStorage.getItem('locale') as Locale | null
